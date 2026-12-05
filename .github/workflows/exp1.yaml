@@ -11,5 +11,6 @@ jobs:
       - name: Print test variable
         run: |
           echo "The experiment prints: ${{ vars.TEST }}"
+          echo "The org variable is: ${{ vars.ORG_TEST }}"
 
-  # was'h
+ 
