@@ -1,0 +1,34 @@
+name: Christmas Lists
+
+on:
+    push:
+    workflow_dispatch:
+        inputs:
+            person_name:
+                description: 'Enter person name'
+                required: true
+                default: 'No selection'
+                type: string
+
+            gift_type:
+                description: 'Enter wanted gift'
+                required: true
+                default: 'No selection'
+                type: string
+
+            price:
+                description: 'Enter price'
+                required: true
+                default: 0
+                type: number
+jobs:
+    lists:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Making Christmas Lists at a Cheap Price
+              run: |
+                echo "Enter the person name, gift, and price."
+                echo "Person: ${{ inputs.person_name }}"
+                echo "Gift: ${{ inputs.gift_type }}"
+                echo "Price: ${{ inputs.price }}"
+    
