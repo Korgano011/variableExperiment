@@ -1,14 +1,27 @@
-name: Check variables
+name: Var Experiment 2
 
 on: 
-    push:
-    workflow_dispatch:
+  push:
+  workflow_dispatch:
+    inputs:
+        experiment_name:
+            description: 'Enter experiment name'
+            required: true
+            default: 'My first experiment'
+            type: string
 
+        test_number:
+            description: 'Enter a test number'
+            required: true
+            default: '100'
+            type: string
 jobs:
-    exp2:
-        runs-on: ubuntu-latest
-        steps:
-        - name: check vars
-          run: |
-            echo "TEST=${{ vars.TEST }}"
-            echo "ORG_TEST=${{ vars.ORG_TEST }}"
+  exp2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print test variables
+        run: |
+          echo ": ${{ vars.INTEST }}"
+          echo "Experiment ${{ inputs.experiment_name }}" 
+          echo "Enter a test number: ${{ inputs.test_number }}"
+          
