@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print test variable
-        run: "The experiment prints: ${{ vars.TEST }}"
+        run: |
+          echo "The experiment prints: ${{ vars.TEST }}"
 
   # was'h
