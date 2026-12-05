@@ -1,0 +1,14 @@
+name: Check variables
+
+on: 
+    push:
+    workflow_dispatch:
+
+jobs:
+    exp2:
+        runs-on: ubuntu-latest
+        steps:
+        - name: check vars
+          run: |
+            echo "TEST=${{ vars.TEST }}"
+            echo "ORG_TEST=${{ vars.ORG_TEST }}"
