@@ -1,0 +1,31 @@
+name: bands
+
+on:
+    push:
+    workflow_dispatch:
+        inputs:
+            band_name: 
+                description: 'Enter band name'
+                required: true
+                default: 'No name'
+                type: string
+            lead_singer:
+                description: 'Who is the lead singer?'
+                required: true
+                default: 'No name'
+                type: string
+            concerts:
+                description: 'Where is the next concert?'
+                required: true
+                default: 'No name'
+                type: string
+jobs:
+    jbands:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Japanese Bands
+              run: |
+                echo "${{ vars.JBAND }}"
+                echo "The name of the band is: ${{ inputs.band_name }}"
+                echo "The lead singer is: ${{ inputs.lead_singer }}"
+                echo "Their next concert is in : ${{ inputs.concerts }}"
